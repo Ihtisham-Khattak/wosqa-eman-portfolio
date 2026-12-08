@@ -1,0 +1,12 @@
+[build]
+  command = "bun run build"
+  # The Vite build writes the static site to dist/client (dist/portfolio is a
+  # Cloudflare Worker bundle that Netlify does not use).
+  publish = "dist/client"
+
+# Single-page app: let React Router handle deep links like /about and
+# /initiatives/:slug instead of returning 404 on refresh.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
