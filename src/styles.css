@@ -1,0 +1,166 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource/instrument-serif/latin-400.css';
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: 'Instrument Serif', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+
+  /* Three colours, used everywhere: deep slate, warm ivory, champagne gold. */
+  --color-bg: #202a35;
+  --color-bg-deep: #1a222b;
+  --color-surface: #25303c;
+  --color-surface-2: #2c3845;
+  --color-fg: #f5f1ea;
+  --color-muted: #b9b3a8;
+  --color-faint: #8c949e;
+  --color-line: #35414e;
+  --color-line-strong: #4a5765;
+  --color-accent: #c49a6c;
+  --color-accent-soft: #dcbb95;
+
+  --radius-control: 12px;
+  --radius-card: 20px;
+  --radius-image: 24px;
+
+  --animate-marquee: marquee 46s linear infinite;
+  --animate-glow-a: glow-a 26s ease-in-out infinite alternate;
+  --animate-glow-b: glow-b 32s ease-in-out infinite alternate;
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes glow-a {
+    from { transform: translate3d(0, 0, 0) scale(1); opacity: 0.55; }
+    to { transform: translate3d(-8%, 10%, 0) scale(1.15); opacity: 0.8; }
+  }
+  @keyframes glow-b {
+    from { transform: translate3d(0, 4%, 0) scale(1.05); opacity: 0.4; }
+    to { transform: translate3d(10%, -6%, 0) scale(0.95); opacity: 0.65; }
+  }
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    corner-shape: squircle;
+    border-color: var(--color-line);
+  }
+  .round,
+  .round::before,
+  .round::after {
+    corner-shape: round;
+  }
+  html {
+    background: var(--color-bg);
+    color-scheme: dark;
+    overscroll-behavior-y: none;
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    letter-spacing: -0.006em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  button,
+  input,
+  textarea {
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: #1a222b;
+  }
+  img {
+    user-select: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Display type: an editorial serif. High contrast strokes and a little air in
+   the tracking, so headings feel considered rather than shouty. */
+@utility font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.012em;
+  line-height: 1.02;
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+@utility text-pretty {
+  text-wrap: pretty;
+}
+
+/* The core surface of the redesign: a pane of frosted glass over the slate,
+   with a fine ivory edge and one soft shadow underneath. */
+@utility glass {
+  background:
+    linear-gradient(158deg, rgb(245 241 234 / 0.075), rgb(245 241 234 / 0.028));
+  border: 1px solid rgb(245 241 234 / 0.11);
+  -webkit-backdrop-filter: blur(18px) saturate(125%);
+  backdrop-filter: blur(18px) saturate(125%);
+  box-shadow:
+    inset 0 1px 0 rgb(245 241 234 / 0.08),
+    0 34px 70px -46px rgb(0 0 0 / 0.85);
+}
+
+@utility glass-quiet {
+  background: rgb(245 241 234 / 0.035);
+  border: 1px solid rgb(245 241 234 / 0.08);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* Champagne hairline used on card hovers and around key numbers. */
+@utility gold-ring {
+  box-shadow: inset 0 0 0 1px rgb(196 154 108 / 0.45);
+}
+
+@utility link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  transition: background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  &:hover {
+    background-size: 100% 1px;
+  }
+}
+
+/* A faint film grain keeps the slate from reading as a flat block. */
+@utility grain {
+  opacity: 0.5;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.35 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Hairline that separates sections without a full border. */
+@utility rule {
+  background: linear-gradient(90deg, transparent, rgb(245 241 234 / 0.16), transparent);
+  height: 1px;
+}
